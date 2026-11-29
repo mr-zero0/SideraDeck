@@ -1,0 +1,9 @@
+# Copy to .dev.vars (gitignored) for `npm run dev:api`. All three have free tiers, no card needed.
+# Groq: https://console.groq.com/keys
+GROQ_API_KEY=
+# Google AI Studio: https://aistudio.google.com/apikey
+GEMINI_API_KEY=
+# NASA: https://api.nasa.gov  (DEMO_KEY works with low rate limits)
+NASA_API_KEY=DEMO_KEY
+# Lets evals/run_evals.py switch providers off to test failover. Keep 0 in production.
+EVAL_MODE=1

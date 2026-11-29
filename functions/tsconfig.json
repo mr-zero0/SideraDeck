@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["@cloudflare/workers-types"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": [
+    "./**/*.ts",
+    "../src/shared/*.ts",
+    "../src/schemas/*.ts",
+    "../src/config/*.ts",
+    "../config/*.json",
+    "../src/lib/exoplanet.ts", "../src/lib/frames.ts", "../src/lib/lightEcho.ts",
+    "../src/lib/observer.ts",
+    "../src/lib/photometry.ts",
+    "../src/lib/scale.ts",
+    "../src/lib/spacecraft.ts",
+    "../src/lib/starfield.ts"
+  ],
+  "exclude": ["./**/*.test.ts", "../src/**/*.test.ts"]
+}
