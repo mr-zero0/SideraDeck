@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "note": "Static baseline overviews (bodies x age tiers). Every number must appear in config/celestial-registry.json; checked by src/data/overviews.test.ts and evals/run_evals.py --static.",
+  "entries": {
+    "sun": {
+      "explorer": {
+        "text": "The Sun is a star. It is a giant ball of very hot gas. It gives us light and keeps us warm. Next to the Sun, Earth would look like a tiny dot.",
+        "followups": ["Why is the Sun so hot?", "Will the Sun ever go out?", "Why does the Sun look yellow?"]
+      },
+      "cadet": {
+        "text": "The Sun is the star at the center of our Solar System. Its radius is 695,700 km, and its gravity holds every planet in orbit. The surface is about 5,499 °C, hot enough to melt any rock on Earth.",
+        "followups": ["How does the Sun make its energy?", "What are sunspots?", "How long does sunlight take to reach Earth?"]
+      },
+      "scholar": {
+        "text": "The Sun is a main-sequence star with a mass of 1.9885 × 10^30 kg, which is almost all of the mass in the Solar System. Its surface gravity is 274.0 m/s² and the escape velocity at its visible surface is 617.6 km/s. The equator rotates once every 609.12 hours, faster than the poles, because the Sun is gas rather than solid rock.",
+        "followups": ["What is differential rotation?", "How does fusion balance gravity in the core?", "Why is the corona hotter than the surface?"]
+      },
+      "astrophysicist": {
+        "text": "With M = 1.9885 × 10^30 kg and a nominal radius of 695,700 km, the Sun sets the dynamical scale of the Solar System. Its surface gravity is 274.0 m/s² and the photospheric escape velocity is 617.6 km/s. The 609.12 h sidereal period describes the equator: helioseismology from SOHO shows a differentially rotating convective envelope above a nearly rigid radiative interior, and the rotation axis is inclined 7.25° to the ecliptic. Parker Solar Probe and Solar Orbiter now sample the corona and inner heliosphere directly.",
+        "followups": ["How does helioseismology locate the tachocline?", "What mechanisms heat the corona?", "How is the solar wind accelerated?"]
+      }
+    },
+    "mercury": {
+      "explorer": {
+        "text": "Mercury is the planet closest to the Sun. It is small and rocky, and it is full of craters. A year there is short. But one day there is very long.",
+        "followups": ["Why does Mercury have so many craters?", "Is Mercury hot or cold?", "Does Mercury have a moon?"]
+      },
+      "cadet": {
+        "text": "Mercury is the smallest planet and the closest one to the Sun. It goes around the Sun in just 88.0 days. It has almost no air to hold in heat. Its mean temperature is 167 °C, but its nights get far colder.",
+        "followups": ["Why can't Mercury keep an atmosphere?", "How long is a day on Mercury?", "Which spacecraft have visited Mercury?"]
+      },
+      "scholar": {
+        "text": "Mercury has a radius of 2,439.7 km and a surface gravity of 3.7 m/s². Its sidereal rotation takes 1,407.6 hours. It is locked in a spin-orbit resonance, turning three times for every two orbits. Its escape velocity is only 4.3 km/s, so it holds almost no atmosphere.",
+        "followups": ["What is a spin-orbit resonance?", "Why is Mercury's iron core so large?", "How did MESSENGER find ice near the poles?"]
+      },
+      "astrophysicist": {
+        "text": "Mercury (R = 2,439.7 km, M = 3.30 × 10^23 kg) has the highest uncompressed density of any planet, implying an iron core that fills most of its radius. Its 1,407.6 h sidereal rotation and 88.0 d orbit are locked in a three-to-two spin-orbit resonance captured through tidal dissipation. MESSENGER mapped water ice in permanently shadowed polar craters, and BepiColombo continues the survey of its magnetosphere.",
+        "followups": ["How was the three-to-two resonance captured?", "What does Mercury's magnetic field reveal about its core?", "How does Mercury's perihelion precession test general relativity?"]
+      }
+    },
+    "venus": {
+      "explorer": {
+        "text": "Venus is the hottest planet. Thick clouds trap the heat like a big blanket. Venus spins the other way. The Sun comes up in the west there.",
+        "followups": ["Why are the clouds on Venus so thick?", "Could people walk on Venus?", "Why does Venus shine so bright at night?"]
+      },
+      "cadet": {
+        "text": "Venus is about the same size as Earth. Its radius is 6,051.8 km. Thick air full of carbon dioxide traps the heat, so the ground averages 464 °C. That is hotter than Mercury. Venus also spins backward, very slowly, once every 5,832.5 hours.",
+        "followups": ["What is the greenhouse effect?", "Why does Venus spin backward?", "Has any spacecraft landed on Venus?"]
+      },
+      "scholar": {
+        "text": "Venus has a mass of 4.87 × 10^24 kg and a surface gravity of 8.9 m/s², close to Earth's. A runaway greenhouse effect in its carbon dioxide atmosphere holds the mean surface temperature at 464 °C. Its axial tilt of 177.4° means it rotates retrograde, so the Sun rises in the west.",
+        "followups": ["What triggers a runaway greenhouse effect?", "Why is a day on Venus longer than its year?", "How did Magellan map the surface through the clouds?"]
+      },
+      "astrophysicist": {
+        "text": "Venus (R = 6,051.8 km, M = 4.87 × 10^24 kg) rotates retrograde with a 5,832.5 h sidereal period, longer than its 224.7 d orbit, and a formal obliquity of 177.4°. Its mean surface temperature of 464 °C under a dense carbon dioxide atmosphere reflects a runaway greenhouse state. Magellan radar mapped the surface, Venus Express characterised atmospheric escape, and Akatsuki tracked the super-rotating cloud deck.",
+        "followups": ["What sustains atmospheric super-rotation?", "Did Venus once have surface water?", "How do atmospheric tides affect its slow spin?"]
+      }
+    },
+    "earth": {
+      "explorer": {
+        "text": "Earth is our home. It is the only planet we know that has life. Water covers most of it. Air keeps us safe from strong sunlight.",
+        "followups": ["Why is the sky blue?", "Why do we have day and night?", "Why do we have seasons?"]
+      },
+      "cadet": {
+        "text": "Earth is the third planet from the Sun and the only one known to have life. It spins once every 23.9 hours and circles the Sun every 365.2 days. Its tilt of 23.4° gives us the seasons.",
+        "followups": ["How does Earth's tilt cause seasons?", "What protects Earth from the solar wind?", "How did the Moon form?"]
+      },
+      "scholar": {
+        "text": "Earth has a radius of 6,378.1 km and a surface gravity of 9.8 m/s². Its escape velocity of 11.2 km/s is enough to hold an atmosphere of nitrogen and oxygen. Its mean temperature of 15 °C keeps water liquid across most of the surface. A molten iron outer core powers the magnetic field that deflects the solar wind.",
+        "followups": ["How does the geodynamo work?", "What keeps Earth's temperature habitable?", "How do satellites like Terra measure climate?"]
+      },
+      "astrophysicist": {
+        "text": "Earth (R_eq = 6,378.1 km, M = 5.97 × 10^24 kg) has the highest bulk density of any planetary body in the Solar System, a consequence of gravitational self-compression acting on its iron-nickel core. Its 23.4° obliquity is stabilised by the Moon, which damps the chaotic obliquity variations seen on Mars. Terra, Aqua, Landsat 9 and DSCOVR monitor the radiation budget from low Earth orbit and from the first Sun-Earth Lagrange point.",
+        "followups": ["How does the Moon stabilise Earth's obliquity?", "What drives Milankovitch cycles?", "How does DSCOVR measure Earth's albedo?"]
+      }
+    },
+    "moon": {
+      "explorer": {
+        "text": "The Moon is our closest neighbor in space. It has no air and no weather. The same side of the Moon always faces us.",
+        "followups": ["Why does the Moon change shape?", "Who has walked on the Moon?", "Why does the Moon have craters?"]
+      },
+      "cadet": {
+        "text": "The Moon goes around Earth every 27.3 days and turns once in that time. That is why we always see the same face. Its gravity is only 1.6 m/s², so you could jump about six times higher there. Apollo astronauts brought rocks from its surface back to Earth.",
+        "followups": ["What is tidal locking?", "What causes the Moon's phases?", "What will Artemis astronauts do on the Moon?"]
+      },
+      "scholar": {
+        "text": "The Moon is tidally locked: its sidereal rotation of 655.7 hours matches its 27.3 day orbit. With a surface gravity of 1.6 m/s² and an escape velocity of 2.4 km/s, it cannot hold an atmosphere. Its craters keep a record of impacts going back billions of years.",
+        "followups": ["How does tidal locking happen?", "What do Moon rocks tell us about its origin?", "Why is the Moon slowly moving away from Earth?"]
+      },
+      "astrophysicist": {
+        "text": "The Moon (R = 1,737.4 km, M = 7.3 × 10^22 kg) rotates synchronously, with a 655.7 h sidereal period equal to its 27.3 d orbit and an obliquity of 6.7° to its orbital plane. The giant-impact hypothesis explains its small iron core and its isotopic similarity to Earth's mantle. Lunar Reconnaissance Orbiter mapping and Chandrayaan-3 surface data inform Artemis landing-site selection near the south pole.",
+        "followups": ["What evidence supports the giant-impact hypothesis?", "How do permanently shadowed craters trap volatiles?", "How is lunar recession measured with laser ranging?"]
+      }
+    },
+    "mars": {
+      "explorer": {
+        "text": "Mars is the red planet. Its dust is full of rust, and that makes it look red. Robots drive on Mars and send pictures back to us.",
+        "followups": ["Why is Mars red?", "Is there water on Mars?", "Could people live on Mars one day?"]
+      },
+      "cadet": {
+        "text": "Mars is a cold, dusty planet with a mean temperature of minus 65 °C. A day there lasts 24.6 hours, close to an Earth day, but a year takes 687.0 days. Rovers like Curiosity and Perseverance study its rocks for signs of ancient water.",
+        "followups": ["Where did the water on Mars go?", "How do rovers drive on Mars?", "What is Olympus Mons?"]
+      },
+      "scholar": {
+        "text": "Mars has a radius of 3,396.2 km and a surface gravity of 3.7 m/s², about a third of Earth's. Its thin carbon dioxide atmosphere cannot trap much heat, so the mean temperature is -65 °C. An axial tilt of 25.2° gives it seasons like Earth's, which make its polar ice caps grow and shrink.",
+        "followups": ["Why is the Martian atmosphere so thin?", "What are the polar caps made of?", "How do dust storms cover the whole planet?"]
+      },
+      "astrophysicist": {
+        "text": "Mars (R = 3,396.2 km, M = 6.42 × 10^23 kg, escape velocity 5.0 km/s) lost most of its early atmosphere after its dynamo shut down, leaving it exposed to solar wind stripping. Without a large moon, its 25.2° obliquity varies chaotically over millions of years, moving ice between the poles and mid-latitudes. Perseverance is caching samples in Jezero crater, and Mars Reconnaissance Orbiter imagery supports landing-site selection.",
+        "followups": ["Why did the Martian dynamo stop?", "How does obliquity chaos move ice?", "What would returned Jezero samples reveal?"]
+      }
+    },
+    "jupiter": {
+      "explorer": {
+        "text": "Jupiter is the biggest planet. It is a giant ball of gas with no ground. Its Great Red Spot is a storm bigger than Earth.",
+        "followups": ["What is the Great Red Spot?", "How many moons does Jupiter have?", "Why does Jupiter have stripes?"]
+      },
+      "cadet": {
+        "text": "Jupiter is the largest planet. Its radius is 71,492 km. It spins faster than any other planet, once every 9.9 hours. This fast spin stretches its clouds into colored bands. The Great Red Spot is a storm that has lasted for hundreds of years.",
+        "followups": ["Why does Jupiter spin so fast?", "What is inside Jupiter?", "What did the Juno spacecraft discover?"]
+      },
+      "scholar": {
+        "text": "Jupiter has a mass of 1.898 × 10^27 kg, more than twice all the other planets combined. Its gravity at the cloud tops is 23.1 m/s², and its fast 9.9 hour rotation flattens it at the poles. Deep inside, hydrogen is squeezed into a metallic state that generates a powerful magnetic field.",
+        "followups": ["What is metallic hydrogen?", "Why are Jupiter's cloud bands different colors?", "How does Jupiter protect the inner planets?"]
+      },
+      "astrophysicist": {
+        "text": "Jupiter (R_eq = 71,492 km at the one-bar level, M = 1.898 × 10^27 kg) has an escape velocity of 59.5 km/s, and its 9.9 h rotation produces strong oblateness and banded zonal jets. Juno's gravity measurements point to a dilute, extended core rather than a compact one. JUICE and Europa Clipper will probe the subsurface oceans of the icy Galilean moons.",
+        "followups": ["What does a dilute core imply for giant-planet formation?", "How deep do Jupiter's zonal jets extend?", "How will Europa Clipper detect a subsurface ocean?"]
+      }
+    },
+    "saturn": {
+      "explorer": {
+        "text": "Saturn is the planet with big, bright rings. The rings are made of ice and rock. For its size, Saturn is so light it could float in water.",
+        "followups": ["What are Saturn's rings made of?", "Could you stand on Saturn?", "Does Saturn have moons?"]
+      },
+      "cadet": {
+        "text": "Saturn is the second largest planet, with a radius of 60,268 km. Its rings are made of countless pieces of ice, from tiny grains to chunks as big as houses. It takes 10,747 days to go around the Sun once.",
+        "followups": ["How did Saturn get its rings?", "Why are the rings so thin?", "What is Titan like?"]
+      },
+      "scholar": {
+        "text": "Saturn has a mass of 5.68 × 10^26 kg spread over a radius of 60,268 km. That gives it the lowest density of any planet, less than water. Its axial tilt of 26.7° changes our viewing angle on the rings as it orbits, so they periodically appear edge-on and almost vanish. The Cassini-Huygens mission spent more than a decade studying its atmosphere, magnetosphere and moons.",
+        "followups": ["Why is Saturn less dense than water?", "What did Huygens find on Titan?", "Why do the rings seem to disappear sometimes?"]
+      },
+      "astrophysicist": {
+        "text": "Saturn (M = 5.68 × 10^26 kg, escape velocity 35.5 km/s) has a mean density below that of water and a pronounced oblateness from its 10.7 h rotation. Cassini's Grand Finale orbits measured the ring mass, suggesting the main rings may be geologically young. Ring seismology in the C ring constrains a diffuse, stably stratified interior.",
+        "followups": ["How old are Saturn's rings?", "What is ring seismology?", "How do shepherd moons confine narrow rings?"]
+      }
+    },
+    "uranus": {
+      "explorer": {
+        "text": "Uranus is an ice giant far from the Sun. It spins on its side, like a ball rolling along. It looks pale blue-green because of a gas in its air.",
+        "followups": ["Why does Uranus spin on its side?", "Is Uranus cold?", "Does Uranus have rings?"]
+      },
+      "cadet": {
+        "text": "Uranus is tipped over so far that its axial tilt is 97.8°. It rolls around the Sun on its side. It is very cold, with a mean temperature of minus 195 °C. Only one spacecraft, Voyager 2, has ever flown past it.",
+        "followups": ["What could have knocked Uranus over?", "What is an ice giant?", "Why has only one spacecraft visited Uranus?"]
+      },
+      "scholar": {
+        "text": "Uranus has a radius of 25,559 km and a mass of 8.68 × 10^25 kg. Its axial tilt of 97.8° gives each pole decades of continuous sunlight followed by decades of darkness. Methane in its atmosphere absorbs red light, which gives the planet its blue-green color.",
+        "followups": ["How do seasons work on a sideways planet?", "Why does methane look blue?", "What is inside an ice giant?"]
+      },
+      "astrophysicist": {
+        "text": "Uranus (R = 25,559 km, M = 8.68 × 10^25 kg) rotates retrograde with a 17.2 h period and an obliquity of 97.8°, possibly the result of a giant impact or a slow spin-orbit resonance. Unusually, it radiates little more heat than it absorbs, implying limited internal heat flow. Voyager 2 found a magnetic field offset from the planet's center and steeply tilted from its rotation axis.",
+        "followups": ["Why is Uranus's internal heat flux so low?", "What produces an offset, tilted magnetic field?", "What would a Uranus orbiter measure first?"]
+      }
+    },
+    "neptune": {
+      "explorer": {
+        "text": "Neptune is the farthest planet from the Sun. It is deep blue and very windy. Its winds blow faster than any storm on Earth.",
+        "followups": ["Why is Neptune blue?", "How cold is Neptune?", "What is Neptune's biggest moon?"]
+      },
+      "cadet": {
+        "text": "Neptune is the most distant planet, and it takes 59,800 days to go around the Sun once. Its mean temperature is minus 200 °C. Its winds are the fastest in the Solar System, even though it gets very little sunlight.",
+        "followups": ["Why are Neptune's winds so fast?", "How was Neptune discovered?", "What is Triton like?"]
+      },
+      "scholar": {
+        "text": "Neptune has a radius of 24,764 km and a surface gravity of 11.0 m/s², a little more than Earth's. It was found with mathematics before anyone saw it, because its pull changed the path of Uranus. Methane in its atmosphere makes it look deep blue.",
+        "followups": ["How did astronomers predict Neptune's position?", "What powers Neptune's storms?", "Why does Triton orbit backward?"]
+      },
+      "astrophysicist": {
+        "text": "Neptune (R = 24,764 km, M = 1.02 × 10^26 kg) emits more internal heat, relative to the sunlight it absorbs, than any other giant planet, which helps drive its supersonic zonal winds. Its 28.3° obliquity produces seasons lasting decades over its 59,800 d orbit. Voyager 2 imaged the transient Great Dark Spot and nitrogen geysers on Triton.",
+        "followups": ["What powers Neptune's internal heat flux?", "How did Triton end up in a retrograde orbit?", "Why did the Great Dark Spot vanish?"]
+      }
+    }
+  }
+}
