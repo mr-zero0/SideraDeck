@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@import '../config/ui-tokens.css';
+
+@utility z-canvas {
+  z-index: var(--z-canvas);
+}
+@utility z-hud {
+  z-index: var(--z-hud);
+}
+@utility hud-button {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-panel);
+  padding: 0.375rem 0.75rem;
+  color: var(--color-ink);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Spotlight card: faint radial highlight under the pointer (position set from JS). */
+.spotlight-card {
+  background-image: radial-gradient(
+    240px circle at var(--spot-x, -999px) var(--spot-y, -999px),
+    rgb(255 255 255 / 0.045),
+    transparent 70%
+  );
+}
+
+/* Chroma grid: thumbnails stay desaturated until hovered or focused. */
+.chroma-grid img {
+  filter: grayscale(0.85) brightness(0.85);
+  transition: filter 160ms ease-out;
+}
+.chroma-grid a:hover img,
+.chroma-grid a:focus-visible img {
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chroma-grid img {
+    transition: none;
+  }
+}
+
+/* Touch screens: every HUD control at least 44 px (WCAG 2.5.5 / Apple HIG). Sky labels are exempt. */
+@media (pointer: coarse) {
+  .hud button,
+  .hud select,
+  .hud input {
+    min-height: 44px;
+  }
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-signal);
+  outline-offset: 2px;
+}
