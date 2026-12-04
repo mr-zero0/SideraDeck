@@ -3,6 +3,7 @@ import type { CelestialBody } from '../schemas/celestial'
 // "1.898 × 10^27", "5.97 × 10²⁴", "5.68e+26", "6,378.1", "-65", "0.034"
 const THOUSANDS_SEP = /[\u00a0\u202f\u2009,]/g
 const IGNORE_SEP = /[\s\u00a0\u202f\u2009\u2010-\u2015-]+/g
+const CHEM_FORMULA = /\b(?:CO2|H2O|CH4|SO2|NO2|N2O|NH3|O2|N2|H2)\b/g
 const NUMBER =
   /((?:\d{1,3}(?:[,\u00a0\u202f\u2009]\d{3})+(?!\d)|\d+)(?:\.\d+)?)(?:\s*(?:[×x*·]|\\times)\s*10(?:\^?\s*([+−⁺⁻-]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)|\s*\^\s*(?:\{\s*([+−-]?\d+)\s*\}|([+−-]?\d+)))|e([+−-]?\d+))?/gi
 
@@ -19,10 +20,11 @@ function normalizeExponent(exp: string): string {
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 function stripIgnoredNames(text: string, ignoreNames: readonly string[]): string {
-  // Strip unit exponents like m/s^2, s^-1, or m/s2 so the exponent digit is not extracted as a standalone claim.
+  // Strip unit exponents (m/s^2, s^-1, m/s2) and chemical formula subscripts (CO2, H2O, CH4) so they are not parsed as numeric claims.
   let t = text
     .replace(/([a-zA-Z°])\^\s*(?:\{\s*[+−-]?\d+\s*\}|[+−-]?\d+)/g, '$1')
     .replace(/(^|[^a-zA-Z0-9])(m\/s|km\/s|[ckm]?m|s)[23](?!\d)/g, '$1$2')
+    .replace(CHEM_FORMULA, (m) => m.replace(/\d+/g, ''))
   for (const name of ignoreNames) {
     const parts = name.split(IGNORE_SEP).filter(Boolean).map(escapeRegex)
     if (!parts.length) continue

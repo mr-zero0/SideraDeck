@@ -26,6 +26,7 @@ IGNORE_SEP_CHARS = r"\s" + "\u00a0\u202f\u2009\u2010-\u2015-"
 IGNORE_SEP_RE = re.compile(f"[{IGNORE_SEP_CHARS}]+")
 UNIT_EXP = re.compile(r"([a-zA-Z°])\^\s*(?:\{\s*[+−-]?\d+\s*\}|[+−-]?\d+)")
 UNIT_PLAIN_EXP = re.compile(r"(^|[^a-zA-Z0-9])(m/s|km/s|[ckm]?m|s)[23](?!\d)")
+CHEM_FORMULA = re.compile(r"\b(?:CO2|H2O|CH4|SO2|NO2|N2O|NH3|O2|N2|H2)\b")
 OBSERVER_PREFIX = re.compile(r"^(?:On|Aboard|Near)\s+")
 EXP_TRANSLATE = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻−", "0123456789+--")
 NUMBER = re.compile(
@@ -44,6 +45,7 @@ GROUNDING_TOLERANCE = 0.005
 def _strip_ignored_names(text: str, ignore_names: list[str]) -> str:
     text = UNIT_EXP.sub(r"\1", text)
     text = UNIT_PLAIN_EXP.sub(r"\1\2", text)
+    text = CHEM_FORMULA.sub(lambda m: re.sub(r"\d+", "", m.group(0)), text)
     for name in ignore_names:
         parts = [re.escape(p) for p in IGNORE_SEP_RE.split(name) if p]
         if parts:

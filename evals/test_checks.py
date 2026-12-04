@@ -14,7 +14,7 @@ def test_extracts_unicode_superscripts_plus_exponents_and_nbsp_separators():
 
 
 def test_unit_superscripts_and_plain_multiplication_do_not_parse_as_exponents():
-    assert extract_numbers("Gravity is 9.8 m/s², 23.1 m/s^2, or 8.7 m/s2. Also 5 m s^-1 and 5 × 100.", []) == [9.8, 23.1, 8.7, 5, 5, 100]
+    assert extract_numbers("Gravity is 9.8 m/s², 23.1 m/s^2, or 8.7 m/s2. Thick CO2, H2O, CH4, and 5 × 100 at 464 °C.", []) == [9.8, 23.1, 8.7, 5, 100, 464]
 
 
 def test_accepts_superscript_masses_against_registry():

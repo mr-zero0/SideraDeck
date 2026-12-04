@@ -19,8 +19,8 @@ describe('grounding checker', () => {
     ).toEqual([5.97e24, 1.9885e30, 4.87e24, 1.898e27, 71492, 5.68e26, 1.5e-3])
   })
 
-  it('does not treat unit superscripts, unit caret/plain exponents, or plain multiplication as exponents', () => {
-    expect(extractNumbers('Gravity is 9.8 m/s², 23.1 m/s^2, or 8.7 m/s2. Also 5 m s^-1 and 5 × 100.')).toEqual([9.8, 23.1, 8.7, 5, 5, 100])
+  it('does not treat unit superscripts, unit caret/plain exponents, chemical formulas, or plain multiplication as exponents', () => {
+    expect(extractNumbers('Gravity is 9.8 m/s², 23.1 m/s^2, or 8.7 m/s2. Thick CO2, H2O, CH4, and 5 × 100 at 464 °C.')).toEqual([9.8, 23.1, 8.7, 5, 100, 464])
   })
 
   it('accepts superscript masses against registry telemetry', () => {
