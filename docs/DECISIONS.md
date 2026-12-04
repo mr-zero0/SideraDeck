@@ -39,6 +39,9 @@ Each entry records what changed from the spec and why. Update this file whenever
 | Curiosity chips | Model ends with `FOLLOWUPS:` + 3 lines; static overviews carry their own 3 chips | One request, no second LLM call. |
 | NASA "Mars" API | NASA Image and Video Library search (`images-api.nasa.gov`) | The image library covers every mission in the registry (rover imagery included) with no API key. APOD and NeoWs stay on `api.nasa.gov`. |
 | Pre-generated overviews | Hand-written `src/data/overviews.json`, 10 bodies x 4 tiers | No API keys were available to generate them. Every number is checked against the registry by Vitest and by `run_evals.py --static`. |
+| Prompt budget & tier tuning | `maxOutputTokens: 650`, `temperature: 0.1`, numbered grounding rules `(1)-(5)` in `config/ai-config.json` | Keeps live responses within each tier's reading-grade band and avoids invented numbers on factual and trap prompts. |
+| Config-fingerprinted AI cache | `cacheKey` hashes `sha256Hex` of resolved config/models (`src/shared/ask.ts`, `functions/api/ask.ts`) | Prompt or model updates automatically invalidate stale cached answers; `x-sideradeck-bypass-cache` is honored only when `EVAL_MODE=1` (`run_evals.py --no-cache`). |
+| Workers AI numeric chunk repair | `deltas()` converts numeric `response` chunks (`typeof t === 'number'`) and repairs missing leading spaces (`functions/_lib/providers.ts`) | Prevents dropped numeric tokens and concatenated words across streamed Workers AI SSE deltas. |
 
 ## Phase 4: evals, PWA, deploy
 
@@ -47,6 +50,8 @@ Each entry records what changed from the spec and why. Update this file whenever
 | Vite PWA plugin | Hand-written `public/sw.js` + `manifest.webmanifest` | Avoids a build-plugin dependency on a brand-new Vite major (8). About 60 lines cover the three caching rules needed. |
 | Reading-level check with `textstat` | Numbers are replaced by a word before grading | textstat counts the `.` in `6,378.1` as a sentence end, which pulled Scholar grades from ~8.8 down to ~5. |
 | Tier grade bands 1-3 / 4-7 / 8-12 / college | 0-3.5 / 3-7.5 / 7-12.5 / 11-20 | Flesch-Kincaid is noisy on 3-sentence answers; half-grade overlaps stop correct answers flapping between pass and fail. |
+| Grounding parser normalization | Strips `On/Aboard/Near` observer prefixes, normalizes Unicode superscripts/exponents/braces/spaces, unit exponents (`m/s^2`, `s^-1`), chemical formulas (`CO2`, `H2O`, etc.), and mission name separators (`src/shared/grounding.ts`, `evals/checks.py`) | Eliminates false ungrounded-number alerts on valid scientific notation, chemical formulas, and spaced spacecraft/mission names. |
+| Trap refusal grade floor | `trap-*` questions exempt from the Flesch-Kincaid minimum-grade floor (`evals/checks.py`) | Honest short refusals naturally score below the tier FK floor while still being checked against the tier ceiling, grounding, slop, and sentence length. |
 
 ## Feature: first-person views, telescope, stars, spacecraft, galaxies
 

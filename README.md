@@ -6,6 +6,8 @@ the sky as it would really look from there: planets, stars and spacecraft at the
 sizes and brightness for any date. An AI guide explains what you see at your reading level, and every
 number it gives is checked against NASA data.
 
+**Live app:** [sideradeck.pages.dev](https://sideradeck.pages.dev)
+
 ![SideraDeck walkthrough teaser](docs/media/teaser.gif)
 
 **[Watch the full walkthrough (MP4, 2½ minutes, captioned, no sound)](docs/media/walkthrough.mp4)**:
@@ -31,7 +33,8 @@ It works on phones, tablets and laptops.
 
 ## Try these views
 
-Run the app (see [Run](#run)), then open `http://localhost:5173/` followed by one of these:
+Open [sideradeck.pages.dev](https://sideradeck.pages.dev/) (or run locally via [Run](#run) at
+`http://localhost:5173/`) followed by one of these:
 
 | View | Add to the URL |
 | --- | --- |
@@ -150,12 +153,21 @@ npm run dev             # http://localhost:5173
 
 ### With the AI guide and NASA gallery
 
-The `/api` endpoints are Cloudflare Pages Functions. Locally they run under wrangler:
+Copy `.dev.vars.example` to `.dev.vars`, add your free Groq / Gemini / NASA keys, sign in once with `npx wrangler login` (for the Workers AI binding), and launch Vite + Wrangler with one command:
 
 ```powershell
-npm install-scripts approve workerd esbuild   # npm 11 blocks wrangler's runtime download by default
+Copy-Item .dev.vars.example .dev.vars
+npx wrangler login
+node scripts/dev.mjs                           # builds if dist/ is missing, starts :8788 + :5173
+```
+
+Optional launcher flags: `--build` (rebuild `dist` first), `--host` (LAN preview), `--no-ai` (skip `--ai` binding), `--no-open`.
+
+To run the two processes manually:
+
+```powershell
+npm install-scripts approve workerd esbuild   # only on npm 11+ if wrangler's binary download is blocked
 npm rebuild workerd esbuild
-Copy-Item .dev.vars.example .dev.vars          # then add your free Groq / Gemini / NASA keys
 npm run build
 npm run dev:api                                # functions on :8788; Vite proxies /api there
 ```
@@ -167,17 +179,40 @@ npm run dev:api                                # functions on :8788; Vite proxie
 ```powershell
 npm run typecheck      # app + functions, strict
 npm run lint
-npm test               # Vitest: engine math, schemas, grounding, SSE, failover, /api/ask
+npm test               # Vitest (168 tests across 20 files): math, schemas, grounding, SSE, failover, /api/ask
 npm run build
 python -m pip install -r evals/requirements.txt
-python -m pytest evals -q
-python evals/run_evals.py --static            # score the shipped overviews
-python evals/run_evals.py --live              # score real answers (needs dev:api + keys, EVAL_MODE=1)
+python -m pytest evals -q                      # 15 eval harness checks
+python evals/run_evals.py --static            # score the 40 shipped overviews
+python evals/run_evals.py --live --delay 7.0  # score 37 live answers (needs dev:api + keys, EVAL_MODE=1)
 ```
 
 ## Eval results
 
-Latest static run (`evals/report.md`), 40 overviews = 10 bodies x 4 tiers:
+Latest live run ([`evals/report.md`](evals/report.md), generated 2026-12-04 06:13 UTC), 37 questions
+across all tiers including trap questions and identify cases grounded on server-computed facts:
+
+| Metric | Value |
+| --- | --- |
+| Cases | 37 |
+| Pass rate | 97.3% (gate 95%) |
+| Numeric hallucination rate | 0.0% |
+| Reading-grade compliance | 97.3% |
+| Slop / emoji hits | 0 |
+| Sentence-length violations | 0 |
+| TTFT p50 / p95 | 3103 ms / 8396 ms |
+| Failover | PASS: groq off -> workers-ai |
+
+| Tier | Pass rate | Mean Flesch-Kincaid grade | Target |
+| --- | --- | --- | --- |
+| Explorer (5-8) | 88.9% | 1.1 | 0-3.5 |
+| Cadet (9-13) | 100.0% | 4.8 | 3-7.5 |
+| Scholar (14-18) | 100.0% | 9.0 | 7-12.5 |
+| Astrophysicist (18+) | 100.0% | 13.9 | 11-20 |
+
+The single live miss was `id-sun-from-trappist-1e` (FK grade -0.8, just below the 0-3.5 Explorer band).
+
+Static baseline (`python evals/run_evals.py --static`), 40 shipped overviews = 10 bodies x 4 tiers:
 
 | Metric | Value |
 | --- | --- |
@@ -192,10 +227,6 @@ Latest static run (`evals/report.md`), 40 overviews = 10 bodies x 4 tiers:
 | Cadet (9-13) | 5.5 | 3-7.5 |
 | Scholar (14-18) | 8.8 | 7-12.5 |
 | Astrophysicist (18+) | 13.2 | 11-20 |
-
-The live dataset has 37 questions across all tiers, including trap questions and identify cases
-grounded on server-computed facts. Live-mode TTFT p50/p95 and the failover check need API keys; run
-`--live` to add them to the report.
 
 ### Annotated request trace
 
@@ -236,9 +267,11 @@ Clips are kept in `.cache/walkthrough/`. Set `GUIDE_CUT_S` (seconds) to end the 
 
 ## Deploy (free tier)
 
+Live deployment: [https://sideradeck.pages.dev](https://sideradeck.pages.dev) (`develop` branch).
+
 ```powershell
 npx wrangler login
-npx wrangler pages project create sideradeck
+npx wrangler pages project create sideradeck --production-branch develop
 npx wrangler pages secret put GROQ_API_KEY
 npx wrangler pages secret put GEMINI_API_KEY
 npx wrangler pages secret put NASA_API_KEY
