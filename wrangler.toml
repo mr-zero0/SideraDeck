@@ -3,10 +3,10 @@ compatibility_date = "2026-11-01"
 compatibility_flags = ["nodejs_compat"]
 pages_build_output_dir = "./dist"
 
-# Workers AI (last provider in the failover chain) is bound as "AI" outside this file:
-#   production: Pages dashboard > Settings > Bindings > Workers AI, variable name AI
-#   local:      npm run dev:api:ai  (passes --ai AI; needs `wrangler login`)
-# Declaring [ai] here would force every local run to open a remote session and require a login.
+# Workers AI (last provider in the failover chain) is bound here so production Pages Functions receive env.AI
+# (Cloudflare Pages locks Dashboard UI binding edits when wrangler.toml is present). Requires `npx wrangler login` locally.
+[ai]
+binding = "AI"
 
 [vars]
 # Failover order. Swap or drop providers here; no code change needed.

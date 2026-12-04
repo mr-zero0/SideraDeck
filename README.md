@@ -160,8 +160,7 @@ npm run build
 npm run dev:api                                # functions on :8788; Vite proxies /api there
 ```
 
-`dev:api` runs Groq and Gemini only. To include Workers AI locally, run `npx wrangler login` once and
-use `npm run dev:api:ai`. The Explorer tier (ages 5-8) never uses Gemini, so it needs Groq or Workers AI.
+`wrangler.toml` binds Workers AI as `AI`, so run `npx wrangler login` once before starting `npm run dev:api` (or `npm run dev:api:ai`). The Explorer tier (ages 5-8) never uses Gemini, so it needs Groq or Workers AI.
 
 ## Verify
 
@@ -246,7 +245,7 @@ npx wrangler pages secret put NASA_API_KEY
 npm run deploy
 ```
 
-Then in the Pages dashboard: Settings > Bindings > add a Workers AI binding named `AI`.
+The `[ai]` binding (`AI`) is declared in `wrangler.toml`, so Workers AI is attached automatically on deploy.
 
 Attach a custom domain to enable edge caching (the Cache API is inactive on `*.pages.dev`).
 
